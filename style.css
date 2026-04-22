@@ -1092,7 +1092,138 @@ ul { list-style: none; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* Scroll reveal */
+/* === BGM Player === */
+.bgm-player {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bgm-player__btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(139,115,85,.4);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.bgm-player__btn:hover {
+  background: var(--color-primary-d);
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(139,115,85,.5);
+}
+
+.bgm-player__icon {
+  color: #fff;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+  transition: opacity var(--transition);
+}
+
+/* 音波アニメーション（再生中） */
+.bgm-player__waves {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.bgm-player__waves span {
+  display: block;
+  width: 3px;
+  border-radius: 3px;
+  background: #fff;
+  animation: wave 1.1s ease-in-out infinite;
+}
+.bgm-player__waves span:nth-child(1) { height: 8px;  animation-delay: 0s; }
+.bgm-player__waves span:nth-child(2) { height: 18px; animation-delay: .15s; }
+.bgm-player__waves span:nth-child(3) { height: 14px; animation-delay: .3s; }
+.bgm-player__waves span:nth-child(4) { height: 8px;  animation-delay: .45s; }
+
+.bgm-player.playing .bgm-player__icon { opacity: 0; }
+.bgm-player.playing .bgm-player__waves { opacity: 1; }
+
+/* ツールチップ */
+.bgm-player__tooltip {
+  font-size: .7rem;
+  color: var(--color-text-light);
+  letter-spacing: .1em;
+  font-family: var(--font-en);
+}
+
+/* 音量スライダー */
+.bgm-player__volume {
+  background: rgba(255,249,242,.9);
+  border: 1px solid var(--color-border);
+  border-radius: 50px;
+  padding: 8px 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: all var(--transition);
+}
+.bgm-player:hover .bgm-player__volume,
+.bgm-player.playing .bgm-player__volume {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.bgm-player__volume input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px; height: 4px;
+  background: var(--color-border);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+.bgm-player__volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+/* no-audio状態（音声ファイル未設定） */
+.bgm-player.no-audio .bgm-player__btn {
+  background: var(--color-text-light);
+  opacity: .7;
+}
+.bgm-player.no-audio .bgm-player__tooltip::after {
+  content: '（音楽ファイル未設定）';
+  display: block;
+  font-size: .65rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50%       { transform: scaleY(1.2); }
+}
+
+/* === Scroll reveal === */
 .reveal {
   opacity: 0;
   transform: translateY(32px);

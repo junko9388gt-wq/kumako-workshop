@@ -138,3 +138,36 @@ form.addEventListener('submit', e => {
 successModal.addEventListener('click', e => {
   if (e.target === successModal) successModal.style.display = 'none';
 });
+
+// BGM Player
+const bgmPlayer = document.getElementById('bgmPlayer');
+const bgmAudio  = document.getElementById('bgmAudio');
+const bgmBtn    = document.getElementById('bgmBtn');
+const bgmVolume = document.getElementById('bgmVolume');
+
+const hasSrc = bgmAudio.querySelector('source') !== null;
+if (!hasSrc) bgmPlayer.classList.add('no-audio');
+
+bgmAudio.volume = parseFloat(bgmVolume.value);
+
+bgmBtn.addEventListener('click', () => {
+  if (!hasSrc) return;
+  if (bgmAudio.paused) {
+    bgmAudio.play().then(() => {
+      bgmPlayer.classList.add('playing');
+      bgmBtn.setAttribute('aria-label', 'BGMを停止');
+    }).catch(() => {});
+  } else {
+    bgmAudio.pause();
+    bgmPlayer.classList.remove('playing');
+    bgmBtn.setAttribute('aria-label', 'BGMを再生');
+  }
+});
+
+bgmVolume.addEventListener('input', () => {
+  bgmAudio.volume = parseFloat(bgmVolume.value);
+});
+
+bgmAudio.addEventListener('ended', () => {
+  bgmPlayer.classList.remove('playing');
+});

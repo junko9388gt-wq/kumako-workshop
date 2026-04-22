@@ -473,6 +473,29 @@
     </div>
   </footer>
 
+  <!-- BGMプレーヤー -->
+  <div class="bgm-player" id="bgmPlayer">
+    <audio id="bgmAudio" loop>
+      <!--
+        BGMファイルをここに追加してください:
+        <source src="bgm.mp3" type="audio/mpeg" />
+        無料の環境音・ヒーリング音楽は以下から入手できます:
+        - https://pixabay.com/music/
+        - https://freesound.org/
+      -->
+    </audio>
+    <button class="bgm-player__btn" id="bgmBtn" aria-label="BGMの再生・停止">
+      <span class="bgm-player__icon" id="bgmIcon">♪</span>
+      <span class="bgm-player__waves" id="bgmWaves">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+    <div class="bgm-player__tooltip">BGM</div>
+    <div class="bgm-player__volume">
+      <input type="range" id="bgmVolume" min="0" max="1" step="0.05" value="0.3" aria-label="音量" />
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
