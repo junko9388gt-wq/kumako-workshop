@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumako Aroma Salon | 癒しのアロマテラピーサロン</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <header class="header" id="header">
+    <nav class="nav">
+      <a href="#" class="nav__logo">Kumako<span>Aroma</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#about" class="nav__link">サロンについて</a></li>
+        <li><a href="#services" class="nav__link">メニュー</a></li>
+        <li><a href="#products" class="nav__link">商品</a></li>
+        <li><a href="#testimonials" class="nav__link">お客様の声</a></li>
+        <li><a href="#access" class="nav__link">アクセス</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">予約する</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ヒーロー -->
+  <section class="hero" id="home">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__sub">Natural Aromatherapy Salon</p>
+      <h1 class="hero__title">香りで、心と体に<br>やすらぎを</h1>
+      <p class="hero__desc">天然精油の力で、日常の疲れを癒し<br>あなた本来の輝きを取り戻すお手伝いをします</p>
+      <div class="hero__btns">
+        <a href="#contact" class="btn btn--primary">無料カウンセリングを予約</a>
+        <a href="#services" class="btn btn--outline">メニューを見る</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section class="notice">
+    <div class="container">
+      <div class="notice__inner">
+        <span class="notice__badge">お知らせ</span>
+        <p>2026年5月より、新メニュー「ホットストーンアロマトリートメント」をスタートします。詳しくはお問い合わせください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- サロンについて -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about__inner">
+        <div class="about__image">
+          <div class="about__image-frame">
+            <div class="about__image-placeholder">
+              <div class="about__image-icon">🌿</div>
+            </div>
+          </div>
+          <div class="about__badge">
+            <span class="about__badge-num">10</span>
+            <span class="about__badge-text">Years<br>Experience</span>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="section__label">About Us</p>
+          <h2 class="section__title">自然の恵みで<br>整えるサロン</h2>
+          <p class="about__lead">Kumako Aroma Salon は、植物の力を信じ、心と体の調和を大切にするプライベートサロンです。</p>
+          <p class="about__body">オーガニック認定の天然精油のみを使用し、お客様一人ひとりの状態に合わせたオーダーメイドのトリートメントをご提供しています。忙しい日々の中でも、ここにいる間だけは時間を忘れ、本当のくつろぎを感じていただけるよう空間にもこだわりました。</p>
+          <ul class="about__list">
+            <li>
+              <div class="about__list-icon">🌱</div>
+              <div>
+                <strong>100% 天然精油使用</strong>
+                <span>合成香料・防腐剤不使用</span>
+              </div>
+            </li>
+            <li>
+              <div class="about__list-icon">💆</div>
+              <div>
+                <strong>完全予約制プライベート空間</strong>
+                <span>他のお客様と重ならない贅沢な時間</span>
+              </div>
+            </li>
+            <li>
+              <div class="about__list-icon">🎓</div>
+              <div>
+                <strong>AEAJ認定アロマセラピスト在籍</strong>
+                <span>専門資格を持つスタッフが施術</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section class="services section section--bg" id="services">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Menu</p>
+        <h2 class="section__title">施術メニュー</h2>
+        <p class="section__desc">お客様のご要望・お体の状態に合わせて、最適なコースをご提案します</p>
+      </div>
+      <div class="services__grid">
+
+        <div class="service-card">
+          <div class="service-card__icon">🌸</div>
+          <h3 class="service-card__name">アロマトリートメント<br><span>全身コース</span></h3>
+          <p class="service-card__desc">天然精油をブレンドしたオイルで全身をケア。血行促進・リラクゼーション効果でお体の深部からほぐします。</p>
+          <ul class="service-card__details">
+            <li>60分 ¥8,800</li>
+            <li>90分 ¥12,100</li>
+            <li>120分 ¥15,400</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+        <div class="service-card service-card--featured">
+          <div class="service-card__badge">人気No.1</div>
+          <div class="service-card__icon">✨</div>
+          <h3 class="service-card__name">プレミアム<br><span>アロマフェイシャル</span></h3>
+          <p class="service-card__desc">フェイシャルマッサージ＋精油スチームで毛穴ケア。肌本来のうるおいとハリを引き出す贅沢コース。</p>
+          <ul class="service-card__details">
+            <li>75分 ¥11,000</li>
+            <li>90分（首肩付き）¥13,200</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🌿</div>
+          <h3 class="service-card__name">ヘッドスパ<br><span>アロマコース</span></h3>
+          <p class="service-card__desc">頭皮と首・肩を精油でケア。眼精疲労・頭痛・肩こりでお悩みの方に特におすすめのコースです。</p>
+          <ul class="service-card__details">
+            <li>45分 ¥6,600</li>
+            <li>60分 ¥8,800</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🫧</div>
+          <h3 class="service-card__name">アロマバス<br><span>リトリートコース</span></h3>
+          <p class="service-card__desc">足浴＋全身トリートメントのスペシャルコース。季節の精油を使ったデトックス効果の高い贅沢体験。</p>
+          <ul class="service-card__details">
+            <li>105分 ¥16,500</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🤰</div>
+          <h3 class="service-card__name">マタニティ<br><span>アロマケア</span></h3>
+          <p class="service-card__desc">妊婦さんのためのやさしいタッチケア。妊娠中・産後のむくみ・腰痛に配慮した安心のコース。</p>
+          <ul class="service-card__details">
+            <li>60分 ¥9,900</li>
+            <li>90分 ¥13,200</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🎁</div>
+          <h3 class="service-card__name">ブレンドオイル<br><span>作成レッスン</span></h3>
+          <p class="service-card__desc">あなただけのオリジナルブレンドオイルを一緒に作ります。自宅でアロマを楽しみたい方に大人気。</p>
+          <ul class="service-card__details">
+            <li>60分 ¥6,600（オイル付き）</li>
+          </ul>
+          <a href="#contact" class="service-card__btn">予約する</a>
+        </div>
+
+      </div>
+      <p class="services__note">※ 表示価格はすべて税込です。初回カウンセリング（15分）は無料です。</p>
+    </div>
+  </section>
+
+  <!-- 商品 -->
+  <section class="products section" id="products">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Products</p>
+        <h2 class="section__title">セレクト商品</h2>
+        <p class="section__desc">サロンで使用している精油・アロマグッズをご購入いただけます</p>
+      </div>
+      <div class="products__grid">
+
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__emoji">🌹</div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">精油</span>
+            <h3 class="product-card__name">ローズオットー<br>エッセンシャルオイル</h3>
+            <p class="product-card__desc">最高品位のブルガリア産ローズ。心を開き、深い安らぎを与えてくれます。</p>
+            <p class="product-card__price">¥4,400 <span>/ 1ml</span></p>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__emoji">💜</div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">精油</span>
+            <h3 class="product-card__name">ラベンダー<br>エッセンシャルオイル</h3>
+            <p class="product-card__desc">プロヴァンス産。睡眠の質を高め、不安やストレスをやわらげます。</p>
+            <p class="product-card__price">¥1,650 <span>/ 10ml</span></p>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__emoji">🌲</div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">精油</span>
+            <h3 class="product-card__name">ヒノキ<br>エッセンシャルオイル</h3>
+            <p class="product-card__desc">国産ヒノキの清々しい香り。リフレッシュと集中力アップに。</p>
+            <p class="product-card__price">¥1,980 <span>/ 10ml</span></p>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__image">
+            <div class="product-card__emoji">🕯️</div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">グッズ</span>
+            <h3 class="product-card__name">アロマキャンドル<br>ギフトセット</h3>
+            <p class="product-card__desc">天然ソイワックス使用。3種の香りが楽しめるギフトにも最適なセット。</p>
+            <p class="product-card__price">¥3,850 <span>/ set</span></p>
+          </div>
+        </div>
+
+      </div>
+      <div class="products__cta">
+        <a href="#contact" class="btn btn--primary">商品についてお問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- お客様の声 -->
+  <section class="testimonials section section--bg" id="testimonials">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Testimonials</p>
+        <h2 class="section__title">お客様の声</h2>
+      </div>
+      <div class="testimonials__grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">「肩こりと不眠で悩んでいましたが、アロマトリートメントを受けてから毎晩ぐっすり眠れるようになりました。先生の丁寧なカウンセリングのおかげで、自分に合った精油も見つかり大満足です。」</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">T.M</div>
+            <div>
+              <strong>T.M 様</strong>
+              <span>30代・会社員</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">「マタニティケアをお願いしました。妊娠中でも安心して施術を受けられる数少ないサロンです。体の辛さが和らいだのはもちろん、気持ちも前向きになれました。産後もお世話になっています。」</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">K.S</div>
+            <div>
+              <strong>K.S 様</strong>
+              <span>30代・主婦</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">「フェイシャルコースがとても気持ちよく、肌がもちもちになりました。完全個室なので仕事の疲れも完全にリセットできます。ここに来ると自分を大切にできている気がします。」</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">Y.K</div>
+            <div>
+              <strong>Y.K 様</strong>
+              <span>40代・自営業</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="access section" id="access">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Access</p>
+        <h2 class="section__title">アクセス・営業時間</h2>
+      </div>
+      <div class="access__inner">
+        <div class="access__map">
+          <div class="access__map-placeholder">
+            <div class="access__map-icon">🗺️</div>
+            <p>Googleマップ埋め込み予定エリア</p>
+          </div>
+        </div>
+        <div class="access__info">
+          <dl class="access__list">
+            <dt>住所</dt>
+            <dd>〒150-0001<br>東京都渋谷区神宮前X-XX-XX<br>アロマビル 2F</dd>
+            <dt>最寄駅</dt>
+            <dd>東京メトロ表参道駅 A2出口より徒歩5分</dd>
+            <dt>営業時間</dt>
+            <dd>
+              平日 10:00〜20:00（最終受付 19:00）<br>
+              土日祝 10:00〜18:00（最終受付 17:00）
+            </dd>
+            <dt>定休日</dt>
+            <dd>毎週水曜日・第2火曜日</dd>
+            <dt>電話</dt>
+            <dd><a href="tel:0300000000">03-0000-0000</a></dd>
+            <dt>メール</dt>
+            <dd><a href="mailto:info@kumako-aroma.jp">info@kumako-aroma.jp</a></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予約・お問い合わせ -->
+  <section class="contact section section--bg" id="contact">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Reservation</p>
+        <h2 class="section__title">ご予約・お問い合わせ</h2>
+        <p class="section__desc">初回カウンセリングは無料です。お気軽にご連絡ください。</p>
+      </div>
+      <div class="contact__inner">
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="name">お名前 <span class="form__required">必須</span></label>
+              <input type="text" id="name" name="name" placeholder="山田 花子" required />
+              <span class="form__error" id="nameError"></span>
+            </div>
+            <div class="form__group">
+              <label for="kana">フリガナ <span class="form__required">必須</span></label>
+              <input type="text" id="kana" name="kana" placeholder="ヤマダ ハナコ" required />
+              <span class="form__error" id="kanaError"></span>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="email">メールアドレス <span class="form__required">必須</span></label>
+              <input type="email" id="email" name="email" placeholder="example@email.com" required />
+              <span class="form__error" id="emailError"></span>
+            </div>
+            <div class="form__group">
+              <label for="tel">電話番号</label>
+              <input type="tel" id="tel" name="tel" placeholder="090-0000-0000" />
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="menu">ご希望のメニュー <span class="form__required">必須</span></label>
+            <select id="menu" name="menu" required>
+              <option value="">選択してください</option>
+              <option value="aroma-body">アロマトリートメント（全身）</option>
+              <option value="facial">プレミアムアロマフェイシャル</option>
+              <option value="head">ヘッドスパアロマコース</option>
+              <option value="bath">アロマバスリトリートコース</option>
+              <option value="maternity">マタニティアロマケア</option>
+              <option value="lesson">ブレンドオイル作成レッスン</option>
+              <option value="counseling">無料カウンセリングのみ</option>
+              <option value="other">その他・未定</option>
+            </select>
+            <span class="form__error" id="menuError"></span>
+          </div>
+          <div class="form__group">
+            <label for="date">ご希望日時</label>
+            <input type="datetime-local" id="date" name="date" />
+          </div>
+          <div class="form__group">
+            <label for="message">ご質問・ご要望・お悩み</label>
+            <textarea id="message" name="message" rows="5" placeholder="お体の状態やご要望、アレルギーなどがございましたらお知らせください"></textarea>
+          </div>
+          <div class="form__group form__group--check">
+            <label class="form__checkbox">
+              <input type="checkbox" id="privacy" name="privacy" required />
+              <span><a href="#" target="_blank">プライバシーポリシー</a>に同意します</span>
+            </label>
+            <span class="form__error" id="privacyError"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">送信する</button>
+        </form>
+        <div class="contact__info">
+          <div class="contact__phone">
+            <div class="contact__phone-icon">📞</div>
+            <div>
+              <p class="contact__phone-label">お電話でのご予約</p>
+              <a href="tel:0300000000" class="contact__phone-num">03-0000-0000</a>
+              <p class="contact__phone-hours">受付時間：10:00〜18:00（水曜定休）</p>
+            </div>
+          </div>
+          <div class="contact__note">
+            <h4>ご予約に際して</h4>
+            <ul>
+              <li>ご予約は前日18時まで承ります</li>
+              <li>キャンセルは前日18時までにご連絡ください</li>
+              <li>当日キャンセルは施術料金の50%をいただく場合があります</li>
+              <li>妊娠中・疾患のある方はカウンセリング時にお申し出ください</li>
+              <li>施術前後はたっぷりのお水をお飲みください</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 送信完了メッセージ -->
+    <div class="contact__success" id="formSuccess">
+      <div class="contact__success-inner">
+        <div class="contact__success-icon">✅</div>
+        <h3>送信が完了しました</h3>
+        <p>お問い合わせありがとうございます。<br>2営業日以内にご連絡いたします。</p>
+        <button class="btn btn--outline" onclick="document.getElementById('formSuccess').style.display='none'">閉じる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo">Kumako<span>Aroma</span></a>
+          <p>香りで、心と体にやすらぎを。<br>東京・表参道のプライベートアロマサロン。</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram" class="footer__social-link">📷 Instagram</a>
+            <a href="#" aria-label="LINE" class="footer__social-link">💬 LINE</a>
+          </div>
+        </div>
+        <nav class="footer__nav">
+          <div class="footer__nav-col">
+            <h4>メニュー</h4>
+            <ul>
+              <li><a href="#about">サロンについて</a></li>
+              <li><a href="#services">施術メニュー</a></li>
+              <li><a href="#products">セレクト商品</a></li>
+              <li><a href="#testimonials">お客様の声</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <h4>ご利用案内</h4>
+            <ul>
+              <li><a href="#access">アクセス・営業時間</a></li>
+              <li><a href="#contact">ご予約・お問い合わせ</a></li>
+              <li><a href="#">プライバシーポリシー</a></li>
+              <li><a href="#">特定商取引法に基づく表記</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Kumako Aroma Salon. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
