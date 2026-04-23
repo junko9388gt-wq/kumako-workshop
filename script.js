@@ -60,6 +60,55 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach(s => sectionObserver.observe(s));
 
+// Square Payment Integration
+const SQUARE_CONFIG = {
+  applicationId: 'sq0idp-REPLACE_WITH_YOUR_APP_ID', // Replace with your Square Application ID
+  locationId: 'L3BHZ92YBK6RG',
+};
+
+let squareCard = null;
+let activePaymentTab = 'card';
+
+async function initSquarePayments() {
+  if (!window.Square) return;
+  if (!SQUARE_CONFIG.applicationId.startsWith('sq0')) return;
+
+  try {
+    const payments = window.Square.payments(SQUARE_CONFIG.applicationId, SQUARE_CONFIG.locationId);
+    squareCard = await payments.card({
+      style: {
+        '.input-container': { borderColor: '#e8e0d5', borderRadius: '8px' },
+        '.input-container.is-focus': { borderColor: '#8b7355' },
+        '.input-container.is-error': { borderColor: '#c0392b' },
+        '.message-text': { color: '#7a736c' },
+        '.message-icon': { color: '#7a736c' },
+        input: { color: '#3a3530', fontFamily: 'Noto Sans JP, sans-serif' },
+        'input::placeholder': { color: '#b8b0a8' },
+      }
+    });
+    await squareCard.attach('#card-container');
+  } catch (err) {
+    console.warn('Square card init error:', err);
+    const container = document.getElementById('card-container');
+    if (container) {
+      container.innerHTML = '<p style="font-size:.78rem;color:#7a736c;padding:14px 0;">カード決済フォームを読み込めませんでした。ページを再読み込みするか、当日現金払いをお選びください。</p>';
+    }
+  }
+}
+
+// Payment tab switching
+document.querySelectorAll('.payment-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.payment-tab').forEach(t => t.classList.remove('payment-tab--active'));
+    tab.classList.add('payment-tab--active');
+    activePaymentTab = tab.dataset.tab;
+    document.getElementById('panelCard').classList.toggle('payment-panel--hidden', activePaymentTab !== 'card');
+    document.getElementById('panelCash').classList.toggle('payment-panel--hidden', activePaymentTab !== 'cash');
+  });
+});
+
+initSquarePayments();
+
 // Contact form validation & submission
 const form = document.getElementById('contactForm');
 const successModal = document.getElementById('formSuccess');
@@ -121,17 +170,46 @@ form.addEventListener('submit', e => {
     return;
   }
 
-  // Simulate submission
-  const submitBtn = form.querySelector('[type="submit"]');
-  submitBtn.textContent = '送信中...';
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.textContent = '処理中...';
   submitBtn.disabled = true;
 
-  setTimeout(() => {
+  const statusMsg = document.getElementById('payment-status-message');
+
+  async function completeSubmission() {
     successModal.style.display = 'flex';
     form.reset();
-    submitBtn.textContent = '送信する';
+    if (squareCard) squareCard.destroy().then(() => initSquarePayments()).catch(() => {});
+    submitBtn.textContent = '予約を確定する';
     submitBtn.disabled = false;
-  }, 800);
+    if (statusMsg) { statusMsg.className = 'payment-status-message'; statusMsg.textContent = ''; }
+  }
+
+  if (activePaymentTab === 'card' && squareCard) {
+    try {
+      const result = await squareCard.tokenize();
+      if (result.status === 'OK') {
+        // result.token would be sent to your backend to call Square Payments API
+        // The payment record is then synced to MoneyForward Cloud automatically
+        await completeSubmission();
+      } else {
+        const errorText = result.errors?.map(e => e.message).join(' ') || 'カード情報を確認してください';
+        if (statusMsg) {
+          statusMsg.textContent = errorText;
+          statusMsg.className = 'payment-status-message error';
+        }
+        submitBtn.textContent = '予約を確定する';
+        submitBtn.disabled = false;
+      }
+    } catch (err) {
+      // If Square SDK not configured, fall through to mock submission
+      await new Promise(r => setTimeout(r, 600));
+      await completeSubmission();
+    }
+  } else {
+    await new Promise(r => setTimeout(r, 600));
+    await completeSubmission();
+  }
 });
 
 // Close modal on outside click

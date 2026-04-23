@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://web.squarecdn.com/v1/square.js"></script>
 </head>
 <body>
 
@@ -392,6 +393,31 @@
             <label for="message">ご質問・ご要望・お悩み</label>
             <textarea id="message" name="message" rows="5" placeholder="お体の状態やご要望、アレルギーなどがございましたらお知らせください"></textarea>
           </div>
+
+          <!-- お支払い方法 -->
+          <div class="form__group">
+            <label>お支払い方法</label>
+            <div class="payment-tabs">
+              <button type="button" class="payment-tab payment-tab--active" data-tab="card">
+                <span class="payment-tab__icon">💳</span> クレジットカード
+              </button>
+              <button type="button" class="payment-tab" data-tab="cash">
+                <span class="payment-tab__icon">💴</span> 当日現金払い
+              </button>
+            </div>
+            <div class="payment-panel" id="panelCard">
+              <div class="payment-card-note">
+                <span class="payment-secure-badge">🔒 Square セキュア決済</span>
+                カード情報はSquareの暗号化サーバーで安全に処理されます
+              </div>
+              <div id="card-container"></div>
+              <p id="payment-status-message" class="payment-status-message"></p>
+            </div>
+            <div class="payment-panel payment-panel--hidden" id="panelCash">
+              <p class="payment-cash-note">施術当日に現金またはSquare端末（各種カード・電子マネー対応）にてお支払いいただけます。</p>
+            </div>
+          </div>
+
           <div class="form__group form__group--check">
             <label class="form__checkbox">
               <input type="checkbox" id="privacy" name="privacy" required />
@@ -399,7 +425,7 @@
             </label>
             <span class="form__error" id="privacyError"></span>
           </div>
-          <button type="submit" class="btn btn--primary btn--full">送信する</button>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">予約を確定する</button>
         </form>
         <div class="contact__info">
           <div class="contact__phone">
@@ -430,6 +456,83 @@
         <h3>送信が完了しました</h3>
         <p>お問い合わせありがとうございます。<br>2営業日以内にご連絡いたします。</p>
         <button class="btn btn--outline" onclick="document.getElementById('formSuccess').style.display='none'">閉じる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 決済・会計連携 -->
+  <section class="integration section">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Payment &amp; Accounting</p>
+        <h2 class="section__title">安心の決済・会計連携</h2>
+        <p class="section__desc">Square × マネーフォワードクラウドで、予約から会計まで安全・シームレスに一元管理</p>
+      </div>
+
+      <div class="integration__flow">
+        <div class="integration__step">
+          <div class="integration__step-num">01</div>
+          <div class="integration__step-icon">📅</div>
+          <h3 class="integration__step-title">オンライン予約</h3>
+          <p class="integration__step-desc">ウェブサイトから24時間受付。ご希望のメニュー・日時を選択してください。</p>
+        </div>
+        <div class="integration__arrow">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="integration__step">
+          <div class="integration__step-num">02</div>
+          <div class="integration__step-icon">💳</div>
+          <h3 class="integration__step-title">Square 決済</h3>
+          <p class="integration__step-desc">クレジットカード・電子マネー・QRコード決済に対応。PCI DSS準拠の安全な決済。</p>
+          <div class="integration__step-badge integration__step-badge--square">Square</div>
+        </div>
+        <div class="integration__arrow">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="integration__step">
+          <div class="integration__step-num">03</div>
+          <div class="integration__step-icon">📊</div>
+          <h3 class="integration__step-title">マネーフォワード<br>クラウド 自動連携</h3>
+          <p class="integration__step-desc">売上・請求書・レシートをクラウド会計へ自動記録。経理作業をゼロに。</p>
+          <div class="integration__step-badge integration__step-badge--mf">MF クラウド</div>
+        </div>
+      </div>
+
+      <div class="integration__features">
+        <div class="integration__feature">
+          <span class="integration__feature-icon">🛡️</span>
+          <div>
+            <strong>PCI DSS 準拠</strong>
+            <span>カード情報は暗号化処理</span>
+          </div>
+        </div>
+        <div class="integration__feature">
+          <span class="integration__feature-icon">🧾</span>
+          <div>
+            <strong>領収書・請求書 自動発行</strong>
+            <span>マネーフォワードクラウドで管理</span>
+          </div>
+        </div>
+        <div class="integration__feature">
+          <span class="integration__feature-icon">📈</span>
+          <div>
+            <strong>売上レポート リアルタイム</strong>
+            <span>Square ダッシュボードで確認</span>
+          </div>
+        </div>
+        <div class="integration__feature">
+          <span class="integration__feature-icon">💴</span>
+          <div>
+            <strong>各種決済対応</strong>
+            <span>Visa · Mastercard · PayPay · iD など</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="integration__cta">
+        <a href="https://squareup.com/appointments/book/MLMNBFD3KP80M/L3BHZ92YBK6RG/start"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--primary">Squareでオンライン予約する</a>
       </div>
     </div>
   </section>
