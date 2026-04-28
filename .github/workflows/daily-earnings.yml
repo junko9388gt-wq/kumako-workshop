@@ -1,0 +1,30 @@
+name: 外国株好決算 日次レポート
+
+on:
+  schedule:
+    - cron: '0 21 * * *'  # 毎日 21:00 UTC（翌日 6:00 JST）
+  workflow_dispatch:
+
+jobs:
+  daily-earnings-report:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 をセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 依存パッケージをインストール
+        run: pip install anthropic requests
+
+      - name: 決算レポートを生成して Issue に投稿
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/daily_earnings.py
