@@ -1,3 +1,22 @@
+// ===== Square 予約設定 =====
+// Square ダッシュボード > アカウントと設定 > 場所 で確認した「場所ID」を入力してください
+const SQUARE_LOCATION_ID = 'YOUR_LOCATION_ID';
+
+(function initSquareBooking() {
+  const block = document.getElementById('squareBookingBlock');
+  const btn   = document.getElementById('squareBookingBtn');
+  if (!block || !btn) return;
+
+  if (SQUARE_LOCATION_ID && SQUARE_LOCATION_ID !== 'YOUR_LOCATION_ID') {
+    btn.href = `https://squareup.com/appointments/book/${SQUARE_LOCATION_ID}`;
+  } else {
+    block.classList.add('square-booking--unconfigured');
+    btn.textContent = '設定が必要です（README参照）';
+    btn.removeAttribute('href');
+    btn.style.pointerEvents = 'none';
+  }
+})();
+
 // Header scroll effect
 const header = document.getElementById('header');
 window.addEventListener('scroll', () => {
