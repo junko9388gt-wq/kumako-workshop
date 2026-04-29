@@ -473,6 +473,40 @@
     </div>
   </footer>
 
+  <!-- 秘書チャット -->
+  <div class="secretary" id="secretary">
+    <div class="secretary__panel" id="secretaryPanel" aria-hidden="true">
+      <div class="secretary__header">
+        <div class="secretary__avatar">K</div>
+        <div class="secretary__header-info">
+          <strong>Kumako サロン秘書</strong>
+          <span class="secretary__status">オンライン</span>
+        </div>
+        <button class="secretary__close" id="secretaryClose" aria-label="閉じる">✕</button>
+      </div>
+      <div class="secretary__messages" id="secretaryMessages" role="log" aria-live="polite"></div>
+      <div class="secretary__quick-replies" id="secretaryQuickReplies">
+        <button class="secretary__quick-btn" data-query="営業時間を教えてください">営業時間</button>
+        <button class="secretary__quick-btn" data-query="メニューと料金を教えてください">メニュー・料金</button>
+        <button class="secretary__quick-btn" data-query="場所とアクセスを教えてください">アクセス</button>
+        <button class="secretary__quick-btn" data-query="予約方法を教えてください">予約方法</button>
+        <button class="secretary__quick-btn" data-query="初回カウンセリングについて">初回カウンセリング</button>
+        <button class="secretary__quick-btn" data-query="キャンセルポリシーを教えてください">キャンセル</button>
+      </div>
+      <div class="secretary__input-row">
+        <input type="text" id="secretaryInput" placeholder="ご質問をどうぞ…" autocomplete="off" maxlength="200" />
+        <button class="secretary__send" id="secretarySend" aria-label="送信">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+    <button class="secretary__btn" id="secretaryBtn" aria-label="秘書に相談する" aria-expanded="false">
+      <span class="secretary__btn-icon">💬</span>
+      <span class="secretary__btn-badge" id="secretaryBadge" aria-hidden="true">1</span>
+    </button>
+    <div class="secretary__tooltip" aria-hidden="true">ご相談はこちら</div>
+  </div>
+
   <!-- BGMプレーヤー -->
   <div class="bgm-player" id="bgmPlayer">
     <audio id="bgmAudio" loop>
