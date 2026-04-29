@@ -171,3 +171,179 @@ bgmVolume.addEventListener('input', () => {
 bgmAudio.addEventListener('ended', () => {
   bgmPlayer.classList.remove('playing');
 });
+
+// Secretary Chat
+(function () {
+  const secretaryEl   = document.getElementById('secretary');
+  const panel         = document.getElementById('secretaryPanel');
+  const btn           = document.getElementById('secretaryBtn');
+  const closeBtn      = document.getElementById('secretaryClose');
+  const messagesEl    = document.getElementById('secretaryMessages');
+  const inputEl       = document.getElementById('secretaryInput');
+  const sendBtn       = document.getElementById('secretarySend');
+  const quickReplies  = document.getElementById('secretaryQuickReplies');
+  const badge         = document.getElementById('secretaryBadge');
+
+  let isOpen = false;
+
+  const BOT_RESPONSES = [
+    {
+      patterns: ['営業時間', '何時', '時間', 'open', '開いて', '閉まる'],
+      answer: '営業時間は以下のとおりです。\n\n🌿 平日：10:00〜20:00（最終受付 19:00）\n🌿 土日祝：10:00〜18:00（最終受付 17:00）\n🌿 定休日：毎週水曜日・第2火曜日\n\nお気軽にご来店ください。'
+    },
+    {
+      patterns: ['定休日', '休み', '水曜', '火曜', 'お休み'],
+      answer: '定休日は毎週水曜日と第2火曜日です。\n\nそれ以外の日は平日・土日祝ともに営業しております。ご予約はお電話またはこちらのフォームからどうぞ。'
+    },
+    {
+      patterns: ['メニュー', '料金', '値段', '価格', '施術', 'コース', 'プラン'],
+      answer: '主なメニューはこちらです。\n\n🌸 アロマトリートメント（全身）\n　60分 ¥8,800 / 90分 ¥12,100 / 120分 ¥15,400\n\n✨ プレミアムアロマフェイシャル（人気No.1）\n　75分 ¥11,000 / 90分 ¥13,200\n\n🌿 ヘッドスパアロマコース\n　45分 ¥6,600 / 60分 ¥8,800\n\n🫧 アロマバスリトリートコース\n　105分 ¥16,500\n\n他にもマタニティケア、ブレンドオイルレッスンがございます。すべて税込です。'
+    },
+    {
+      patterns: ['アクセス', '場所', '住所', '駅', '道', '行き方', '表参道'],
+      answer: '📍 〒150-0001\n東京都渋谷区神宮前X-XX-XX アロマビル 2F\n\n🚇 東京メトロ表参道駅 A2出口より徒歩5分\n\n📞 03-0000-0000\n✉️ info@kumako-aroma.jp'
+    },
+    {
+      patterns: ['予約', '申し込み', '申込', '受付', '空き', '空き状況'],
+      answer: 'ご予約はこちらからどうぞ。\n\n1️⃣ このページ下部の「ご予約フォーム」から送信\n2️⃣ お電話：03-0000-0000（受付 10:00〜18:00 水曜定休）\n\nご希望日の前日18時までにご連絡いただけますと幸いです。初回カウンセリング（15分）は無料です。'
+    },
+    {
+      patterns: ['初回', 'カウンセリング', '初めて', 'はじめて', '無料'],
+      answer: '初めてのお客様には、無料カウンセリング（15分）をご用意しています。\n\nお体の状態・お悩み・ご希望をお聞きしたうえで、最適なコースをご提案します。アレルギーや妊娠中の方もお気軽にご相談ください。\n\nご予約フォームの「ご希望のメニュー」で「無料カウンセリングのみ」をお選びください。'
+    },
+    {
+      patterns: ['キャンセル', '変更', '取り消し', '断る'],
+      answer: 'キャンセル・日程変更は**前日18時まで**にご連絡ください。\n\n⚠ 当日キャンセルの場合、施術料金の50%をいただく場合がございます。\n\nお電話（03-0000-0000）またはメール（info@kumako-aroma.jp）にてご連絡ください。'
+    },
+    {
+      patterns: ['マタニティ', '妊娠', '妊婦', '産後'],
+      answer: 'マタニティアロマケアをご用意しています。\n\n🤰 妊娠中・産後のむくみや腰痛に配慮した、やさしいタッチケアです。\n　60分 ¥9,900 / 90分 ¥13,200\n\n妊娠週数やお体の状態によりご案内が変わる場合があります。まずはカウンセリングでご相談ください。'
+    },
+    {
+      patterns: ['商品', '精油', 'オイル', '購入', '買', 'グッズ'],
+      answer: 'サロンで使用している精油・アロマグッズをご購入いただけます。\n\n🌹 ローズオットーエッセンシャルオイル ¥4,400 / 1ml\n💜 ラベンダーエッセンシャルオイル ¥1,650 / 10ml\n🌲 ヒノキエッセンシャルオイル ¥1,980 / 10ml\n🕯️ アロマキャンドルギフトセット ¥3,850\n\nお問い合わせはページ下部のフォームからどうぞ。'
+    },
+    {
+      patterns: ['ありがとう', 'ありがとうございます', 'thank', 'thanks'],
+      answer: 'こちらこそ、ありがとうございます。\nご不明な点がございましたら、いつでもお気軽にどうぞ。\nスタッフ一同、皆様のご来店をお待ちしております。🌿'
+    },
+    {
+      patterns: ['こんにちは', 'はじめまして', 'hello', 'hi', 'よろしく'],
+      answer: 'こんにちは！Kumako Aroma Salon の秘書です。\nご予約・メニュー・アクセスなど、何でもお気軽にお尋ねください。'
+    },
+  ];
+
+  const DEFAULT_RESPONSE = 'ご質問ありがとうございます。詳しくはお電話（03-0000-0000）またはページ下部のご予約フォームにてお問い合わせください。スタッフが丁寧にご案内いたします。';
+
+  function findResponse(text) {
+    const lower = text.toLowerCase();
+    for (const item of BOT_RESPONSES) {
+      if (item.patterns.some(p => lower.includes(p))) {
+        return item.answer;
+      }
+    }
+    return DEFAULT_RESPONSE;
+  }
+
+  function appendMessage(text, role) {
+    const wrap = document.createElement('div');
+    wrap.className = `secretary__msg secretary__msg--${role}`;
+
+    if (role === 'bot') {
+      const avatar = document.createElement('div');
+      avatar.className = 'secretary__msg-avatar';
+      avatar.textContent = 'K';
+      wrap.appendChild(avatar);
+    }
+
+    const bubble = document.createElement('div');
+    bubble.className = 'secretary__msg-bubble';
+    bubble.textContent = text;
+    wrap.appendChild(bubble);
+
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function showTyping() {
+    const wrap = document.createElement('div');
+    wrap.className = 'secretary__msg secretary__msg--bot';
+    wrap.id = 'secretaryTyping';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'secretary__msg-avatar';
+    avatar.textContent = 'K';
+
+    const dots = document.createElement('div');
+    dots.className = 'secretary__typing';
+    dots.innerHTML = '<span></span><span></span><span></span>';
+
+    wrap.appendChild(avatar);
+    wrap.appendChild(dots);
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('secretaryTyping');
+    if (el) el.remove();
+  }
+
+  function botReply(userText) {
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendMessage(findResponse(userText), 'bot');
+    }, 700 + Math.random() * 400);
+  }
+
+  function sendMessage(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    appendMessage(trimmed, 'user');
+    inputEl.value = '';
+    botReply(trimmed);
+  }
+
+  function openPanel() {
+    isOpen = true;
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    badge.classList.add('hidden');
+    inputEl.focus();
+  }
+
+  function closePanel() {
+    isOpen = false;
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.addEventListener('click', () => {
+    if (isOpen) closePanel(); else openPanel();
+  });
+
+  closeBtn.addEventListener('click', closePanel);
+
+  sendBtn.addEventListener('click', () => sendMessage(inputEl.value));
+
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    }
+  });
+
+  quickReplies.querySelectorAll('.secretary__quick-btn').forEach(qBtn => {
+    qBtn.addEventListener('click', () => {
+      sendMessage(qBtn.dataset.query);
+    });
+  });
+
+  // Initial greeting
+  setTimeout(() => {
+    appendMessage('こんにちは！Kumako Aroma Salon の秘書です。\nご予約・メニュー・アクセスなど、何でもお気軽にお尋ねください。', 'bot');
+  }, 300);
+}());
